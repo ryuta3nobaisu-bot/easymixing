@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Mastering Studio Pro</title>
+    <!-- レトロなフォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- スタイルシート -->
+    <link rel="stylesheet" href="style.css">
+    <!-- MP3エンコーダー (Lamejs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.0/lame.min.js"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- 飾りネジ -->
+        <div class="screw top-left"></div>
+        <div class="screw top-right"></div>
+        <div class="screw bottom-left"></div>
+        <div class="screw bottom-right"></div>
+
+        <header>
+            <h1>RACK MASTERING UNIT <span class="version">v3.2</span></h1>
+            <p class="subtitle">BROWSER-BASED DSP / PRIVATE & SECURE</p>
+        </header>
+
+        <main class="rack-grid">
+            <!-- 左側：設定パネル -->
+            <section class="controls-panel">
+                <div class="control-group input-group">
+                    <label>SOURCE INPUT</label>
+                    <input type="file" id="rms-input" accept="audio/*,video/*">
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group">
+                        <label>GENRE</label>
+                        <select id="rms-genre">
+                            <!-- JSで生成されます -->
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>TONE COLOR</label>
+                        <select id="rms-tone">
+                             <!-- JSで生成されます -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>OUTPUT FORMAT</label>
+                    <select id="rms-format">
+                         <!-- JSで生成されます -->
+                    </select>
+                </div>
+
+                <div class="control-group" id="rms-video-options" style="display:none;">
+                    <label>VIDEO VISUALS</label>
+                    <select id="rms-visual">
+                        <option value="black">Black Screen</option>
+                        <option value="spectrum">Spectrum Analyzer</option>
+                        <option value="image">Custom Image</option>
+                        <option value="keep">Keep Original Video</option>
+                    </select>
+                    <input type="file" id="rms-bg-image" accept="image/*" class="sub-input">
+                </div>
+            </section>
+
+            <!-- 右側：モニター＆アクション -->
+            <section class="monitor-panel">
+                <div class="screen-frame">
+                    <canvas id="rms-canvas" width="300" height="150"></canvas>
+                    <div id="rms-status">READY</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="rms-process-btn" class="btn-main">RUN PROCESS</button>
+                    <button id="rms-retry-btn" class="btn-sub" disabled>↻ RETRY NOW</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 結果表示エリア -->
+        <section id="rms-result-area" class="result-panel">
+            <h3>[ OUTPUT MASTER ]</h3>
+            <div id="rms-player-container"></div>
+            <a id="rms-dl-link" class="btn-download">DOWNLOAD</a>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

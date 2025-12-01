@@ -1,0 +1,287 @@
+:root {
+    --bg-color: #121212;
+    --rack-bg: #2b2b2b;
+    --panel-bg: #1a1a1a;
+    --text-main: #ddd;
+    --accent-color: #f0a000;
+    --border-color: #444;
+    --screen-bg: #000;
+    --screen-text: #00ff00;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Share Tech Mono', monospace; /* レトロな等幅フォント */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+#app-container {
+    width: 900px;
+    max-width: 100%;
+    background: var(--rack-bg);
+    border: 4px solid #111;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* 飾りネジ */
+.screw {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #111;
+    border-radius: 50%;
+    border: 1px solid #555;
+    box-shadow: inset 1px 1px 2px #000;
+}
+.top-left { top: 10px; left: 10px; }
+.top-right { top: 10px; right: 10px; }
+.bottom-left { bottom: 10px; left: 10px; }
+.bottom-right { bottom: 10px; right: 10px; }
+
+header {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #ccc;
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 1px;
+}
+
+.version {
+    color: var(--accent-color);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+/* グリッドレイアウト */
+.rack-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* 入力エリア */
+.controls-panel, .monitor-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-group {
+    background: var(--panel-bg);
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.input-group {
+    box-shadow: inset 2px 2px 5px #000;
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+label {
+    display: block;
+    color: var(--accent-color);
+    font-size: 12px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+select, input[type="file"] {
+    width: 100%;
+    background: #222;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 2px;
+    box-sizing: border-box;
+}
+
+.sub-input {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* モニター画面 */
+.screen-frame {
+    background: var(--screen-bg);
+    height: 150px;
+    border: 4px solid #555;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    display: block;
+}
+
+#rms-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    color: var(--screen-text);
+    font-size: 16px;
+    text-shadow: 0 0 5px var(--screen-text);
+    pointer-events: none;
+    font-weight: bold;
+}
+
+/* ボタン */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+button {
+    padding: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    transition: all 0.1s;
+    text-transform: uppercase;
+}
+
+.btn-main {
+    background: #b00;
+    color: #fff;
+    border-bottom: 4px solid #600;
+}
+.btn-main:active { transform: translateY(2px); border-bottom: 2px solid #600; }
+.btn-main:disabled { background: #555; border-bottom: 4px solid #333; color: #888; cursor: not-allowed; }
+
+.btn-sub {
+    background: #444;
+    color: #fff;
+    border-bottom: 4px solid #222;
+}
+.btn-sub:active { transform: translateY(2px); border-bottom: 2px solid #222; }
+.btn-sub:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+/* 結果エリア */
+.result-panel {
+    display: none; /* JSで表示 */
+    margin-top: 30px;
+    border-top: 2px dashed var(--border-color);
+    padding-top: 20px;
+    text-align: center;
+    animation: fadeIn 0.5s;
+}
+
+h3 {
+    color: var(--accent-color);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+#rms-player-container video, 
+#rms-player-container audio {
+    width: 100%;
+    max-width: 500px;
+    outline: none;
+}
+
+.btn-download {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 40px;
+    background: #008800;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    border-bottom: 4px solid #004400;
+    cursor: pointer;
+}
+.btn-download:active { transform: translateY(2px); border-bottom: 2px solid #004400; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- スマホ対応 (Responsive) --- */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        align-items: flex-start; /* スマホでは上詰め */
+    }
+
+    #app-container {
+        padding: 20px 15px;
+    }
+
+    .rack-grid {
+        grid-template-columns: 1fr; /* 1列にする */
+        gap: 20px;
+    }
+
+    /* パネルの順序制御（必要なら） */
+    .controls-panel {
+        order: 1;
+    }
+    .monitor-panel {
+        order: 2;
+    }
+
+    .control-row {
+        grid-template-columns: 1fr; /* 設定項目も縦並び */
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+    
+    .screen-frame {
+        height: 120px;
+    }
+
+    button {
+        padding: 18px; /* タップしやすいように大きく */
+    }
+}
